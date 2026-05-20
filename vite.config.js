@@ -3,10 +3,12 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
+const isRender = Boolean(process.env.RENDER);
+
 export default defineConfig({
-  base: process.env.NODE_ENV === "production" ? "/Spylt-awward-clone/" : "/",
+  base: isRender ? "/" : process.env.NODE_ENV === "production" ? "/Spylt-awward-clone/" : "/",
   build: {
-    outDir: "docs"
+    outDir: isRender ? "build" : "docs"
   },
   plugins: [react(), tailwindcss()],
 });
